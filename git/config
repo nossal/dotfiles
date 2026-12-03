@@ -20,7 +20,7 @@
   ci = commit
   amend = commit --amend
   fixup = commit --fixup
-  squash = commit --squa:w
+  squash = commit --squash
   br = branch --no-column
   s = status -s
   c = clone --recursive
