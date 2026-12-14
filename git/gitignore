@@ -69,3 +69,5 @@ target/
 *.egg
 .apt_generated
 .venv
+
+**/.claude/settings.local.json

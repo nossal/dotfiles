@@ -37,6 +37,7 @@
 [ai]
 "ai/pi/auth.json.gpg" =    ".pi/agent/auth.json"
 "ai/pi/settings.json" =    ".pi/agent/settings.json"
+"ai/claude/settings.json" = ".claude/settings.json"
 "ai/claude/credentials.json.gpg" = ".claude/.credentials.json"
 "ai/llama-cpp/config.ini" =  ".config/llama.cpp/config.ini"
 "mise/tools/ai.toml" =     ".config/mise/conf.d/ai.toml"
