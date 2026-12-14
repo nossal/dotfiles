@@ -35,5 +35,18 @@
       "$defaults",
       "Bash(kubectl:* -n src)"
     ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(*/dev/tcp/*)",
+      "Bash(*/dev/udp/*)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(nmap *)"
+    ],
+    "ask": [
+      "Bash(ssh *)",
+      "Bash(scp *)"
+    ]
   }
 }
