@@ -1,6 +1,7 @@
 !.gitignore
 
 !bin/dot
+!._res/
 
 shell/zsh/plugins
 shell/zsh/completions

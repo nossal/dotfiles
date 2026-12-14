@@ -7,4 +7,5 @@
 
 # Preview
 
-![](http://i.imgur.com/MwDSEx5.gif)
+
+![](../._res/git.png)
