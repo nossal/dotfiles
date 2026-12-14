@@ -22,12 +22,14 @@
       }
     }
   },
+  "enableArtifact": false,
+  "attribution": false,
+  "includeCoAuthoredBy": false,
   "askUserQuestionTimeout": "never",
   "timeFormat": "24-hour",
   "theme": "dark",
   "editorMode": "vim",
   "outputStyle": "Concise",
-  "includeCoAuthoredBy": false,
   "autoMode": {
     "soft_deny": [
       "$defaults",
