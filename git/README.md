@@ -26,10 +26,11 @@ Files without a link are referenced by `config` directly from `~/.dotfiles/git`.
 - **Diffs**: [difftastic](https://github.com/Wilfred/difftastic) for `git diff`,
   [delta](https://github.com/dandavison/delta) as pager and in interactive staging
 - **Signed commits** with GPG, except on servers
-- **Secret scanning** before every commit. `core.hooksPath` is global, so hooks
+- **Secret scanning** before every commit, when gitleaks is installed. `core.hooksPath` is global, so hooks
   in a repository's own `.git/hooks` do not run
 - **Pull with rebase**, with autostash, autosquash and `updateRefs` for stacked branches
 - **Push** sets the upstream branch automatically and includes annotated tags
+- **`gh:` and `cb:` shorthands** for GitHub and Codeberg over SSH: `git clone gh:user/repo`
 - **rerere** remembers and reapplies conflict resolutions
 
 ## Identities and overrides
@@ -70,7 +71,7 @@ Some commands are scripts in [`bin/`](../bin):
 
 ## Requirements
 - `delta` and `difftastic`, installed by the `base` module
-- `gitleaks` and `lazygit`, installed by the `dev` module. The pre-commit hook
-  needs `gitleaks`: without it, commits fail
+- `gitleaks` and `lazygit`, installed by the `dev` module. Without
+  `gitleaks`, the pre-commit hook prints a warning and skips the scan
 - `tmux` and `nvim`, used by `giteditor`
 - A GPG key, or `commit.gpgsign = false` in `~/.config/git/profile`

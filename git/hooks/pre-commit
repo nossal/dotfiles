@@ -1,3 +1,8 @@
 #!/usr/bin/env bash
 
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo >&2 "pre-commit: gitleaks not found, skipping secret scan"
+  exit 0
+fi
+
 gitleaks git --pre-commit --redact --staged --verbose

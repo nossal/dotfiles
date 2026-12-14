@@ -55,8 +55,11 @@
   autocrlf = input
   pager = delta
 
-[url "git@github.com"]
-  unsteadOf = "gh:"
+[url "git@github.com:"]
+  insteadOf = "gh:"
+
+[url "git@codeberg.org:"]
+  insteadOf = "cb:"
 
 [diff]
   context = 3
@@ -96,7 +99,7 @@
 
 [advice]
   addEmptyPathspec = false
-  pushNonFastFoward = false
+  pushNonFastForward = false
   statusHints = false
 
 [status]
@@ -117,7 +120,7 @@
   autoStash = true
   autoSquash = true
   updateRefs = true
-  missingConnitsCheck = warn
+  missingCommitsCheck = warn
 
 [grep]
   extendRegexp = true
