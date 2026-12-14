@@ -22,20 +22,21 @@
       }
     }
   },
-  "enableArtifact": false,
-  "attribution": false,
-  "includeCoAuthoredBy": false,
-  "askUserQuestionTimeout": "never",
-  "timeFormat": "24-hour",
-  "theme": "dark",
-  "editorMode": "vim",
-  "outputStyle": "Concise",
   "autoMode": {
     "soft_deny": [
       "$defaults",
       "Bash(kubectl:* -n src)"
     ]
   },
+  "enableArtifact": false,
+  "attribution": false,
+  "includeCoAuthoredBy": false,
+  "askUserQuestionTimeout": "never",
+  "timeFormat": "24-hour",
+  "theme": "dark",
+  "tui": "fullscreen",
+  "editorMode": "vim",
+  "outputStyle": "Concise",
   "permissions": {
     "deny": [
       "Bash(*/dev/tcp/*)",
