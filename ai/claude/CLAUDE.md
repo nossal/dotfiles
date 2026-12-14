@@ -17,14 +17,15 @@ Prefer English in:
 ## Formatting and Style
 - Avoid chained ternary operators
 - No one-line `if` statements. They can be bractless like:
-```java
-if (something == true)
-  return OK
-```
+  ```java
+  if (something == true)
+    return OK
+  ```
 
 - Use one empty line to visually separate logic blocks
-**Wrong:**
-```typescript
+
+  **Wrong:**
+  ```typescript
 
   const type = document.createElement("select");
   type.value = TYPES.includes(String(data.type)) ? String(data.type) : "IMG";
@@ -46,7 +47,7 @@ if (something == true)
   ```
 
   **Right:**
-```typescript
+  ```typescript
 
   const type = document.createElement("select");
   type.value = TYPES.includes(String(data.type)) ? String(data.type) : "IMG";
@@ -69,6 +70,5 @@ if (something == true)
 
   const title = input("Título", data.title);
   const link = input("Link", data.link, "https://…");
-
   container.appendChild(form);
   ```
