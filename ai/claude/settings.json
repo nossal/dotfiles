@@ -1,12 +1,33 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "deny": [
+      "Bash(*/dev/tcp/*)",
+      "Bash(*/dev/udp/*)",
+      "Bash(nc *)",
+      "Bash(ncat *)",
+      "Bash(nmap *)"
+    ],
+    "ask": [
+      "Bash(ssh *)",
+      "Bash(scp *)"
+    ]
+  },
   "worktree": {
     "baseRef": "fresh"
   },
+  "enableArtifact": false,
   "enabledPlugins": {
     "jdtls-lsp@claude-plugins-official": true,
     "chrome-devtools-mcp@chrome-devtools-plugins": true,
     "frontend-design@claude-plugins-official": true,
-    "svelte@svelte": true
+    "svelte@svelte": true,
+    "swift-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "chrome-devtools-plugins": {
@@ -22,32 +43,16 @@
       }
     }
   },
+  "outputStyle": "Concise",
+  "askUserQuestionTimeout": "never",
+  "tui": "fullscreen",
+  "timeFormat": "24-hour",
+  "theme": "dark",
+  "editorMode": "vim",
   "autoMode": {
     "soft_deny": [
       "$defaults",
       "Bash(kubectl:* -n src)"
-    ]
-  },
-  "enableArtifact": false,
-  "attribution": false,
-  "includeCoAuthoredBy": false,
-  "askUserQuestionTimeout": "never",
-  "timeFormat": "24-hour",
-  "theme": "dark",
-  "tui": "fullscreen",
-  "editorMode": "vim",
-  "outputStyle": "Concise",
-  "permissions": {
-    "deny": [
-      "Bash(*/dev/tcp/*)",
-      "Bash(*/dev/udp/*)",
-      "Bash(nc *)",
-      "Bash(ncat *)",
-      "Bash(nmap *)"
-    ],
-    "ask": [
-      "Bash(ssh *)",
-      "Bash(scp *)"
     ]
   }
 }

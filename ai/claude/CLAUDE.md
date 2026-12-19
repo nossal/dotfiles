@@ -1,3 +1,7 @@
+
+## bash, environment
+
+Do not overwrite existing files with `>` and `>>` Use `>!` and `>>!` to bypass.
 ## Language
 Use Pt-BR on these cases:
 - Commit messages
@@ -7,16 +11,18 @@ Use Pt-BR on these cases:
 Prefer English in:
 - Files, classes, modules, packages, variables, functions, and methods names
 
-## commits
+## gir & commits
 - Ask before any commit, showing the commit message
+- Don't bother to push
 
 ## Tools
 - Use `fd` instead of `find` and `ls -R`
 - Use `rg` (ripgrep) instead of `grep`
 - Use `sg` (ast-grep), for structural/syntax-aware code search, instead of regex hacks
+- Use `scc` for source code statistics
 ## Formatting and Style
 - Avoid chained ternary operators
-- No one-line `if` statements. They can be bractless like:
+- No one-line `if` statements. They can be bractless like this:
   ```java
   if (something == true)
     return OK
