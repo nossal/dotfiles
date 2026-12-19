@@ -6,3 +6,12 @@ go = "latest"
 deno = "latest" # JavaScript runtime
 nodejs = "latest" # JavaScript runtime
 opam = "latest" # OCaml package manager
+
+[tool_alias.java.versions]
+8 = "corretto-8"
+11 = "temurin-11"
+17 = "temurin-17"
+25 = "temurin-25"
+lts = "temurin-25"
+latest = "temurin-27"
+

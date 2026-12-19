@@ -7,3 +7,4 @@ tirith = "latest" # security for the terminal
 neovim = "latest"
 tree-sitter = "latest"
 ast-grep = "latest"
+"aqua:boyter/scc" = "latest"
