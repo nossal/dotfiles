@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# Gera a mensagem de commit a partir do diff em stage usando uma LLM.
+#
+# Uso: git ai-commit [-y] [-l idioma] [-- instruções extras]
+#   -y          commita direto, sem confirmação
+#   -l idioma   idioma da mensagem (padrão: pt-BR)
+#
+# Configuração (env ou git config):
+#   GIT_AI_CMD   / ai-commit.cmd       comando da LLM, recebe o prompt via stdin
+#                                      (padrão: "claude -p --model haiku")
+#   GIT_AI_LANG  / ai-commit.lang      idioma padrão
+#   GIT_AI_MAX   / ai-commit.maxBytes  limite de bytes do diff (padrão: 60000)
+
+set -euo pipefail
+
+conf() {
+  git config --get "ai-commit.$1" 2>/dev/null || true
+}
+
+llm_cmd="${GIT_AI_CMD:-$(conf cmd)}"
+llm_cmd="${llm_cmd:-claude -p --model haiku}"
+
+lang="${GIT_AI_LANG:-$(conf lang)}"
+lang="${lang:-pt-BR}"
+
+max_bytes="${GIT_AI_MAX:-$(conf maxBytes)}"
+max_bytes="${max_bytes:-60000}"
+
+auto_yes=false
+
+while getopts "yl:" opt; do
+  case "$opt" in
+    y) auto_yes=true ;;
+    l) lang="$OPTARG" ;;
+    *) exit 2 ;;
+  esac
+done
+
+shift $((OPTIND - 1))
+[[ "${1:-}" == "--" ]] && shift
+extra="$*"
+
+# Arquivos em stage
+files="$(git diff --cached --name-status)"
+
+if [[ -z "$files" ]]; then
+  echo "Nada em stage." >&2
+  exit 1
+fi
+
+printf "\e[2m staged\e[0m\n%s\n\n" "$files"
+
+# Diff truncado para não estourar o contexto
+diff="$(git diff --cached --no-color --no-ext-diff --stat --patch | head -c "$max_bytes")"
+recent="$(git log --oneline -10 2>/dev/null || true)"
+
+prompt="Você gera mensagens de commit git.
+
+Regras:
+- Idioma: $lang
+- Primeira linha: resumo imperativo, no máximo 72 caracteres
+- Se necessário, linha em branco e corpo curto explicando o porquê (bullets permitidos)
+- Siga o estilo dos commits recentes do repositório
+- Responda APENAS com a mensagem, sem markdown, sem cercas de código, sem comentários
+${extra:+
+Instruções extras: $extra}
+
+Commits recentes:
+$recent
+
+Arquivos em stage:
+$files
+
+Diff:
+$diff"
+
+printf "\e[2m gerando mensagem com: %s\e[0m\n\n" "$llm_cmd"
+
+msg="$(printf '%s' "$prompt" | eval "$llm_cmd")"
+
+# Remove cercas de código caso a LLM insista
+msg="$(printf '%s\n' "$msg" | sed '/^```/d')"
+
+if [[ -z "${msg//[[:space:]]/}" ]]; then
+  echo "A LLM não retornou mensagem." >&2
+  exit 1
+fi
+
+printf "\e[1m%s\e[0m\n\n" "$msg"
+
+if $auto_yes; then
+  git commit -m "$msg"
+  exit
+fi
+
+read -r -p "[c]ommitar, [e]ditar, [r]egerar, [a]bortar? " answer < /dev/tty
+
+case "$answer" in
+  c|C|y|Y)
+    git commit -m "$msg"
+    ;;
+  e|E)
+    git commit -e -m "$msg"
+    ;;
+  r|R)
+    exec "$0" -l "$lang" -- "$extra"
+    ;;
+  *)
+    echo "Abortado."
+    exit 1
+    ;;
+esac
